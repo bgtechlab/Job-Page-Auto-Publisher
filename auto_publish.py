@@ -62,6 +62,7 @@ def parse_homepage(html):
         elif node.name == "a":
             url = (node.get("href") or "").split("#")[0].split("?")[0].rstrip("/")
             title = re.sub(r"\s+", " ", node.get_text(" ", strip=True))
+            title = re.sub(r"^\d+\s*DAYS?\s*LEFT\s*", "", title, flags=re.I)  # "Closing Soon" wala label
             if not re.match(r"https://www\.freejobalert\.com/articles/.+-\d+$", url) or len(title) < 8:
                 continue
             item = items.setdefault(url, {"title": title, "sections": set()})
@@ -81,6 +82,9 @@ def score(title, sections):
               if not re.fullmatch(r"20\d\d", n)]
     biggest = max(counts, default=0)
     points += 2 if biggest >= 1000 else 1 if biggest >= 200 else 0
+    vac = re.search(r"\((\d+)\s*(?:vacanc|post)", title, re.I)
+    if vac and int(vac.group(1)) < 50:
+        points -= 4  # 1-2 pad wali bharti trending nahi hoti
     return points
 
 
