@@ -1961,6 +1961,11 @@ async def process_and_publish(job_source_url):
 
     logging.info(f"✅ Successfully published: {page_url}")
 
+    # auto_publish.py ko page ka link chahiye (video shuru karne ke liye)
+    if os.getenv("RESULT_FILE"):
+        with open(os.getenv("RESULT_FILE"), "w", encoding="utf-8") as f:
+            json.dump({"page_url": page_url}, f)
+
 
 async def _notify_telegram_plain(message: str):
     """Crash/error jaisi situations me seedha Telegram par bata deta hai."""
