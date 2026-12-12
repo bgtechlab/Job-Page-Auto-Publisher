@@ -1,0 +1,77 @@
+name: Job Page Auto Discovery + Publisher
+
+on:
+  # Har 3 ghante; GitHub schedule UTC mein hota hai.
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      job_url:
+        description: "Optional: manually paste a Job/Result/Admit Card source URL. Blank = automatic discovery."
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: job-page-auto-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Publish manually supplied URL
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.job_url != '' }}
+        env:
+          JOB_URL: ${{ inputs.job_url }}
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+          GITHUB_REPO: "bgsarkariresult/bgsarkariresult"
+          SITE_BASE_URL: "https://bgsarkariresult.github.io/bgsarkariresult"
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          BUFFER_ACCESS_TOKEN: ${{ secrets.BUFFER_ACCESS_TOKEN }}
+        run: python full_automation_bot.py
+
+      - name: Discover and publish new jobs automatically
+        if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.job_url == '') }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+          GITHUB_REPO: "bgsarkariresult/bgsarkariresult"
+          SITE_BASE_URL: "https://bgsarkariresult.github.io/bgsarkariresult"
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          BUFFER_ACCESS_TOKEN: ${{ secrets.BUFFER_ACCESS_TOKEN }}
+        run: python auto_job_discovery.py
+
+      - name: Save duplicate-prevention history
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f job_discovery_state.json ]; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add job_discovery_state.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: save job discovery history [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
