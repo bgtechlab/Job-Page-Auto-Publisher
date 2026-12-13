@@ -1,5 +1,12 @@
 {
- "done_urls": [],
- "days": {"2026-12-13": {"subah": "Latest Jobs"}},
- "pending_video": ["https://bgsarkariresult.github.io/bgsarkariresult/jobs/gujarat-police-lrd-recruitment-2026-notification-out-for-13152-constable-psi-and-other-posts.html"]
+ "done_urls": [
+  "https://www.freejobalert.com/articles/upsc-epfo-apfc-admit-card-2026-3089635"
+ ],
+ "days": {
+  "2026-12-13": {
+   "subah": "Latest Jobs",
+   "sham": "Admit Card"
+  }
+ },
+ "pending_video": []
 }
