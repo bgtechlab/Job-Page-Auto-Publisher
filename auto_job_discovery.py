@@ -9,10 +9,12 @@ from datetime import datetime, timezone
 
 import requests
 
+import auto_publish
 from auto_publish import (
     SOURCE_URL,
     JOBS_JSON_URL,
     HEADERS,
+    IST,
     parse_homepage,
     rank,
     publish,
@@ -57,7 +59,35 @@ def telegram(message):
         print(f"Telegram notification failed: {type(exc).__name__}")
 
 
+def send_video(video_state, page_url):
+    if auto_publish.start_video(page_url):
+        video_state["pending_video"].remove(page_url)
+        auto_publish.save_state(video_state)
+
+
+def retry_pending_videos():
+    video_state = auto_publish.load_state()
+    for page_url in list(video_state["pending_video"]):
+        send_video(video_state, page_url)
+
+
+def queue_video(page_url, category):
+    """BK GrowUp video: har slot (subah/dopahar/sham) me ek. State auto_publish ke saath saanjha hai."""
+    now = datetime.now(IST)
+    today = now.strftime("%Y-%m-%d")
+    slot = auto_publish.current_slot(now)
+    video_state = auto_publish.load_state()
+    if not slot or slot in video_state["days"].get(today, {}):
+        print(f"Video nahi: slot={slot} (slot ke bahar ya is slot ki video ho chuki)")
+        return
+    video_state["days"].setdefault(today, {})[slot] = category
+    video_state["pending_video"].append(page_url)
+    auto_publish.save_state(video_state)
+    send_video(video_state, page_url)
+
+
 def main():
+    retry_pending_videos()
     state = load_state()
 
     response = requests.get(SOURCE_URL, headers=HEADERS, timeout=30)
@@ -103,6 +133,7 @@ def main():
         }
         save_state(state)
         telegram(f"✅ New job page published\n{candidate['title']}\n{page_url}")
+        queue_video(page_url, candidate["category"])
         return
 
     telegram("⚠️ Automatic job discovery chali, lekin is run mein publish nahi ho paya. GitHub Actions logs dekhein.")

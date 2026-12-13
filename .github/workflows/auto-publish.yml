@@ -22,7 +22,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: auto-publish
+  group: job-page-auto-publisher
   cancel-in-progress: false
 
 jobs:
