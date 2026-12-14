@@ -22,7 +22,7 @@ RESULT_FILE = "publish_result.json"
 JOBS_JSON_URL = "https://raw.githubusercontent.com/bgsarkariresult/bgsarkariresult/main/data/jobs.json"
 VIDEO_REPO = "bgsarkariresult/Bk-growup-"
 IST = timezone(timedelta(hours=5, minutes=30))
-SLOTS = {"subah": (8, 12), "dopahar": (13, 17), "sham": (18, 22)}
+SLOTS = {"subah": (6, 12), "dopahar": (13, 17), "sham": (18, 22)}
 MIN_SCORE = 3          # isse kam score wala topic "trending" nahi mana jata
 MAX_TRIES = 3          # ek topic publish fail ho to agla
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"}
