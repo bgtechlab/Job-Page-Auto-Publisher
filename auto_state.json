@@ -18,13 +18,10 @@
   "https://www.freejobalert.com/articles/cgssb-teacher-admit-card-2026-3091453",
   "https://www.freejobalert.com/articles/rrb-section-controller-result-2026-out-3091987",
   "https://www.freejobalert.com/articles/rrc-er-recruitment-2026-fitter-electrician-carpenter-3090654",
-  "https://www.freejobalert.com/articles/ibps-crp-spl-xvi-ibps-so-interview-call-letter-2026-3090113"
+  "https://www.freejobalert.com/articles/ibps-crp-spl-xvi-ibps-so-interview-call-letter-2026-3090113",
+  "https://www.freejobalert.com/articles/bsf-recruitment-2026-sub-inspector-gd-3080239"
  ],
  "days": {
-  "2026-12-14": {
-   "subah": "Latest Jobs",
-   "sham": "Admit Card"
-  },
   "2026-12-15": {
    "subah": "Latest Jobs",
    "dopahar": "Result",
@@ -54,6 +51,9 @@
    "subah": "Result",
    "dopahar": "Latest Jobs",
    "sham": "Admit Card"
+  },
+  "2026-12-21": {
+   "subah": "Latest Jobs"
   }
  },
  "pending_video": []
