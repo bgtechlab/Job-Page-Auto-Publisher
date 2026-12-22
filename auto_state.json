@@ -21,14 +21,10 @@
   "https://www.freejobalert.com/articles/ibps-crp-spl-xvi-ibps-so-interview-call-letter-2026-3090113",
   "https://www.freejobalert.com/articles/bsf-recruitment-2026-sub-inspector-gd-3080239",
   "https://www.freejobalert.com/articles/bsf-engineering-setup-admit-card-2026-3092403",
-  "https://www.freejobalert.com/articles/rrb-je-result-042026-out-3092647"
+  "https://www.freejobalert.com/articles/rrb-je-result-042026-out-3092647",
+  "https://www.freejobalert.com/articles/ssc-delhi-police-constable-executive-final-result-2026-3092471"
  ],
  "days": {
-  "2026-12-15": {
-   "subah": "Latest Jobs",
-   "dopahar": "Result",
-   "sham": "Admit Card"
-  },
   "2026-12-16": {
    "subah": "Latest Jobs",
    "dopahar": "Admit Card",
@@ -58,6 +54,9 @@
    "subah": "Latest Jobs",
    "dopahar": "Admit Card",
    "sham": "Result"
+  },
+  "2026-12-22": {
+   "subah": "Result"
   }
  },
  "pending_video": []
