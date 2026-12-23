@@ -27,11 +27,6 @@
   "https://www.freejobalert.com/articles/ibps-server-administrator-assistant-programming-assistant-admit-card-2026-3093101"
  ],
  "days": {
-  "2026-12-16": {
-   "subah": "Latest Jobs",
-   "dopahar": "Admit Card",
-   "sham": "Result"
-  },
   "2026-12-17": {
    "subah": "Latest Jobs",
    "dopahar": "Result",
@@ -61,6 +56,9 @@
    "subah": "Result",
    "dopahar": "Latest Jobs",
    "sham": "Admit Card"
+  },
+  "2026-12-23": {
+   "subah": "Latest Jobs"
   }
  },
  "pending_video": []
