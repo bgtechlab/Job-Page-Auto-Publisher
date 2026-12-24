@@ -1021,8 +1021,40 @@ def scrape_job_details(url):
 
 
 # ================= AI HELPERS =================
+GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.6-flash"]
+
+
+def _gemini_response(prompt):
+    """GEMINI_API_KEY ho to Gemini se jawab; na mile to "" (phir g4f)."""
+    key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not key:
+        return ""
+    for model in GEMINI_MODELS:
+        try:
+            res = requests.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                headers={"x-goog-api-key": key},
+                json={"contents": [{"parts": [{"text": prompt}]}]},
+                timeout=60,
+            )
+            if res.status_code != 200:
+                logging.warning(f"Gemini {model}: HTTP {res.status_code}")
+                continue
+            parts = res.json()["candidates"][0]["content"]["parts"]
+            text = "".join(p.get("text", "") for p in parts)
+            if len(text.strip()) > 20:
+                logging.info(f"Gemini response mila ({model})")
+                return text
+        except Exception as e:
+            logging.warning(f"Gemini {model} fail: {type(e).__name__}")
+    return ""
+
+
 def get_ai_response(prompt, rounds=3):
-    """g4f kabhi-kabhi fail hota hai, isliye kai models aur kai round try karte hain."""
+    """Pehle Gemini; na mile to g4f ke kai models aur kai round."""
+    text = _gemini_response(prompt)
+    if text:
+        return text
     for attempt in range(1, rounds + 1):
         for model_name in AI_MODELS:
             try:
