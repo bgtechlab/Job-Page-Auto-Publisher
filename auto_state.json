@@ -29,11 +29,6 @@
   "https://www.freejobalert.com/articles/rrb-ntpc-graduate-final-scorecard-2026-3093630"
  ],
  "days": {
-  "2026-12-17": {
-   "subah": "Latest Jobs",
-   "dopahar": "Result",
-   "sham": "Result"
-  },
   "2026-12-18": {
    "subah": "Result",
    "dopahar": "Latest Jobs",
@@ -63,6 +58,9 @@
    "subah": "Latest Jobs",
    "dopahar": "Admit Card",
    "sham": "Result"
+  },
+  "2026-12-24": {
+   "subah": "Result"
   }
  },
  "pending_video": []
