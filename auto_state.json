@@ -31,11 +31,6 @@
   "https://www.freejobalert.com/articles/rrb-ntpc-ug-city-intimation-slip-2026-3093831"
  ],
  "days": {
-  "2026-12-18": {
-   "subah": "Result",
-   "dopahar": "Latest Jobs",
-   "sham": "Admit Card"
-  },
   "2026-12-19": {
    "subah": "Latest Jobs",
    "dopahar": "Result",
@@ -65,6 +60,9 @@
    "subah": "Result",
    "dopahar": "Latest Jobs",
    "sham": "Admit Card"
+  },
+  "2026-12-25": {
+   "subah": "Latest Jobs"
   }
  },
  "pending_video": []
