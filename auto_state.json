@@ -33,11 +33,6 @@
   "https://www.freejobalert.com/articles/delhi-high-court-senior-personal-assistant-typing-test-result-2026-3094091"
  ],
  "days": {
-  "2026-12-19": {
-   "subah": "Latest Jobs",
-   "dopahar": "Result",
-   "sham": "Admit Card"
-  },
   "2026-12-20": {
    "subah": "Result",
    "dopahar": "Latest Jobs",
@@ -67,6 +62,9 @@
    "subah": "Latest Jobs",
    "dopahar": "Admit Card",
    "sham": "Result"
+  },
+  "2026-12-26": {
+   "subah": "Latest Jobs"
   }
  },
  "pending_video": []
