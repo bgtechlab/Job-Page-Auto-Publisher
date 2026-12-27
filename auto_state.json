@@ -32,14 +32,10 @@
   "https://www.freejobalert.com/articles/rrb-ntpc-undergraduate-admit-card-2026-3093803",
   "https://www.freejobalert.com/articles/delhi-high-court-senior-personal-assistant-typing-test-result-2026-3094091",
   "https://www.freejobalert.com/articles/hprca-various-teacher-admit-card-2026-out-3094282",
-  "https://www.freejobalert.com/articles/ssc-mpr-girls-cadet-instructor-final-result-2026-3094334"
+  "https://www.freejobalert.com/articles/ssc-mpr-girls-cadet-instructor-final-result-2026-3094334",
+  "https://www.freejobalert.com/articles/uksssc-recruitment-2026-uttarakhand-constable-civil-police-3082036"
  ],
  "days": {
-  "2026-12-20": {
-   "subah": "Result",
-   "dopahar": "Latest Jobs",
-   "sham": "Admit Card"
-  },
   "2026-12-21": {
    "subah": "Latest Jobs",
    "dopahar": "Admit Card",
@@ -69,6 +65,9 @@
    "subah": "Latest Jobs",
    "dopahar": "Admit Card",
    "sham": "Result"
+  },
+  "2026-12-27": {
+   "subah": "Latest Jobs"
   }
  },
  "pending_video": []
