@@ -36,14 +36,10 @@
   "https://www.freejobalert.com/articles/uksssc-recruitment-2026-uttarakhand-constable-civil-police-3082036",
   "https://www.freejobalert.com/articles/hprca-teacher-history-admit-card-2026-3094257",
   "https://www.freejobalert.com/articles/rrb-technician-grade-i-cen-02-2026-result-2026-3094476",
-  "https://www.freejobalert.com/articles/bsf-air-wing-admit-card-2026-3094103"
+  "https://www.freejobalert.com/articles/bsf-air-wing-admit-card-2026-3094103",
+  "https://www.freejobalert.com/articles/rrb-group-d-recruitment-2027-3094452"
  ],
  "days": {
-  "2026-12-22": {
-   "subah": "Result",
-   "dopahar": "Latest Jobs",
-   "sham": "Admit Card"
-  },
   "2026-12-23": {
    "subah": "Latest Jobs",
    "dopahar": "Admit Card",
@@ -73,6 +69,9 @@
    "subah": "Latest Jobs",
    "dopahar": "Result",
    "sham": "Admit Card"
+  },
+  "2026-12-29": {
+   "subah": "Latest Jobs"
   }
  },
  "pending_video": []
