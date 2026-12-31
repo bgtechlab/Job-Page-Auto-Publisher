@@ -42,14 +42,10 @@
   "https://www.freejobalert.com/articles/rrb-alp-cbt-1-cen-012026-result-2026-3094955",
   "https://www.freejobalert.com/articles/manipur-police-recruitment-2026-2698-constable-si-and-other-posts-3079176",
   "https://www.freejobalert.com/articles/upsc-cds-i-ota-final-result-2026-3095071",
-  "https://www.freejobalert.com/articles/bsf-smt-workshop-cadre-constable-admit-card-2026-3094844"
+  "https://www.freejobalert.com/articles/bsf-smt-workshop-cadre-constable-admit-card-2026-3094844",
+  "https://www.freejobalert.com/articles/dsssb-advt-07-2026-recruitment-2026-3095305"
  ],
  "days": {
-  "2026-12-24": {
-   "subah": "Result",
-   "dopahar": "Latest Jobs",
-   "sham": "Admit Card"
-  },
   "2026-12-25": {
    "subah": "Latest Jobs",
    "dopahar": "Admit Card",
@@ -79,6 +75,9 @@
    "subah": "Latest Jobs",
    "dopahar": "Result",
    "sham": "Admit Card"
+  },
+  "2026-12-31": {
+   "subah": "Latest Jobs"
   }
  },
  "pending_video": []
