@@ -50,11 +50,6 @@
   "https://www.freejobalert.com/articles/kea-kreis-teacher-result-2026-3095486"
  ],
  "days": {
-  "2026-12-26": {
-   "subah": "Latest Jobs",
-   "dopahar": "Admit Card",
-   "sham": "Result"
-  },
   "2026-12-27": {
    "subah": "Latest Jobs",
    "dopahar": "Admit Card",
@@ -83,6 +78,9 @@
   "2027-01-01": {
    "subah": "Latest Jobs",
    "dopahar": "Result"
+  },
+  "2027-01-02": {
+   "subah": "Latest Jobs"
   }
  },
  "pending_video": []
